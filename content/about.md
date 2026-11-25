@@ -7,31 +7,17 @@ hidemeta: true
 comments: false
 ---
 
-# Hello, I'm Salim
+# Hi, I'm Salim
 
-I specialize in backend development and data-driven technologies. My focus is on building robust, scalable systems that solve complex problems efficiently.
+I've been writing code since long before university, starting with C. When I went on to study physics, I found the spot where physics, maths and computers meet: computational physics, and quantum simulation in particular.
 
-I'm enthusiastic about collaborating on open-source projects and actively participate in tech communities, particularly in backend development, data-related endeavors, and systems engineering.
+These days I'm a backend engineer in Utrecht, close to ten years in. I like systems that are boring in production: services with clear edges, integrations that don't page anyone, tools that take a repeated chore away.
 
-I love creating tools for other developers to make their jobs better and more efficient. Many of my projects focus on streamlining development workflows and automating repetitive tasks.
+I tinker a lot. My editor is Neovim, my machines run on Nix, and there's a small Kubernetes cluster of Raspberry Pis that teaches me something every time it breaks.
 
-[P4ndaF4ce](https://github.com/P4ndaF4ce) is my GitHub organization, a hub where I share personal projects aimed at streamlining development, automating workflows, and exploring new ideas. Contributions are always welcome!
-
-I use Neovim btw :)
-
-## My Toolbox
-
-- **Languages**: Go, Python, TypeScript, C#, Lua, Bash
-- **Frameworks**: Django, .NET, Vue, Angular
-- **Frontend**: Tailwind CSS
-- **DevOps**: Docker, Kubernetes
-- **Editor**: Neovim
+I write here to understand things properly. If a post saves you an evening, it did its job.
 
 ## Connect With Me
 
 - [GitHub](https://github.com/54l1m)
 - [LinkedIn](https://linkedin.com/in/mhsalimi)
-
----
-
-_This blog is where I share my insights, discoveries, and lessons learned throughout my journey in software development, data systems, and technology._
