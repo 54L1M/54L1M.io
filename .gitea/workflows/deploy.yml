@@ -1,0 +1,23 @@
+name: deploy
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy:
+    # The runner on the VPS, which is also where the blog is served from:
+    # the job builds the site and copies it into nginx's folder, no SSH.
+    runs-on: native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true # the PaperMod theme
+          fetch-depth: 0   # full history, for the posts' last-modified dates
+
+      - name: Build
+        run: hugo --minify --destination "$PWD/.site"
+
+      - name: Publish
+        # --delete removes pages that no longer exist. No owner, group or
+        # permission bits are copied: the files simply belong to the runner.
+        run: rsync -rlt --delete .site/ /var/www/blog/

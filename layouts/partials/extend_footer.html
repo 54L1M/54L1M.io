@@ -1,0 +1,5 @@
+{{- /* GoatCounter page counts, self-hosted at stats.pf4.io. No cookies.
+       Only on the published site, so `hugo server` previews are not counted. */ -}}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://stats.pf4.io/count" async src="https://stats.pf4.io/count.js"></script>
+{{- end }}
