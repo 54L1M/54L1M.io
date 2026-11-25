@@ -11,7 +11,7 @@ comments: false
 
 I've been writing code since long before university, starting with C. When I went on to study physics, I found the spot where physics, maths and computers meet: quantum computational physics.
 
-These days I'm a backend engineer in Utrecht, close to ten years in. I like systems that are boring in production: services with clear edges, integrations that don't page anyone, tools that take a repeated chore away.
+These days I'm a backend engineer in Utrecht, close to ten years in. What I liked in physics is what I like in engineering: a problem that doesn't give way on the first try, where you have to understand the whole system before you can change it.
 
 I tinker a lot. My editor is Neovim, my machines run on Nix, and there's a small Kubernetes cluster of Raspberry Pis that teaches me something every time it breaks.
 
