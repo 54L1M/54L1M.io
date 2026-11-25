@@ -9,7 +9,7 @@ comments: false
 
 # Hi, I'm Salim
 
-I've been writing code since long before university, starting with C. When I went on to study physics, I found the spot where physics, maths and computers meet: computational physics, and quantum simulation in particular.
+I've been writing code since long before university, starting with C. When I went on to study physics, I found the spot where physics, maths and computers meet: quantum computational physics.
 
 These days I'm a backend engineer in Utrecht, close to ten years in. I like systems that are boring in production: services with clear edges, integrations that don't page anyone, tools that take a repeated chore away.
 
