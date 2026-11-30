@@ -1,6 +1,6 @@
 ---
 title: I built a bot that reads job postings so I don't have to
-date: 2026-11-25
+date: 2026-11-30
 author: Salim
 summary: A small Go program on my VPS that reads company job boards, compares each posting with my CV using Claude, and sends me only the ones worth applying to.
 categories: Projects
