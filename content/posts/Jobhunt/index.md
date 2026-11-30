@@ -133,4 +133,4 @@ Building it took one day, dead ends included.
 
 The bot hasn't applied to anything for me, and that's the point. It took away the reading, not the judgement. I still decide, and I still write the application. I just start from a summary, a list of gaps and a draft instead of a blank page.
 
-The code is on GitHub: [github.com/54L1M/jobhunt](https://github.com/54L1M/jobhunt).
+The code is on my Gitea: [git.54l1m.io/salim/jobhunt](https://git.54l1m.io/salim/jobhunt).
