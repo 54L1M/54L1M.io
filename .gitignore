@@ -2,6 +2,7 @@
 public/
 .site/
 .hugo_build.lock
+resources/_gen/
 
 # macOS
 .DS_Store
