@@ -82,7 +82,8 @@ params:
 
   label:
     text: "54L1M"
-    iconHeight: 35
+    icon: "/favicon.svg"
+    iconHeight: 30
 
   # home-info mode
   homeInfoParams:
