@@ -66,6 +66,12 @@ params:
   tocopen: false
   disableShare: false
   hideFooter: true
+  # "Suggest Changes" under each post's title: opens the post's source on
+  # GitHub in the editor, which only works while the repo is public.
+  editPost:
+    URL: "https://github.com/54L1M/54L1M.io/edit/master/content"
+    Text: "Suggest Changes"
+    appendFilePath: true
   schema:
     publisherType: "Person"
   twitter:
