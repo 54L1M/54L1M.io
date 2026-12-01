@@ -1,0 +1,7 @@
+# Built by the Gitea runner on every push; never committed.
+public/
+.site/
+.hugo_build.lock
+
+# macOS
+.DS_Store
