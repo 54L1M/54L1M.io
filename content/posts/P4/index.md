@@ -78,7 +78,7 @@ Everything after that goes through one tmux menu on `prefix + Space`: switch env
 ![A small menu in the middle of the terminal listing session manager, window manager, SQL proxy, Kubernetes context, cloud project, environment, logs and dotfiles](tmux-menu.png)
 *The menu on `prefix + Space`. The status bar below shows the cluster and pod count, the cloud login, a running proxy and the active environment.*
 
-At the end of the day `p4s` commits each changed file on its own and pushes. And this post reached the blog with `p4b publish`, which copies it out of my notes, sets the date and pushes.
+At the end of the day `p4s` commits each changed file on its own and pushes. And this post reached the blog with `p4b publish`, which copies it out of my notes, sets the date and pushes. The push is the whole deploy: GitHub tells my server, the server pulls the repo and rebuilds the site, and the post is live about fifteen seconds later.
 
 The whole list:
 
@@ -102,7 +102,7 @@ The whole list:
 
 ![A diagram: p4 m blog and p4m blog both lead to bin/p4, which runs libexec/p4m.sh; that file reads its config, uses the shared helpers, and calls tmux, git, ssh and cloud command line tools](layout.png)
 
-It's plain bash, about 4,300 lines across ten tools, a shared library and the tmux scripts.
+It's plain bash, about 4,400 lines across ten tools, a shared library and the tmux scripts.
 
 - **One entry point.** `p4 m` and `p4m` are the same thing. The short names are symlinks to `p4`, which looks at the name it was called by and runs the matching tool. `git` and `busybox` do the same.
 - **One file per tool**, in a folder that isn't on the PATH. Drop a new file in and it shows up in `p4`, with its description read from a comment at the top of the file.
@@ -132,6 +132,8 @@ It's plain bash, about 4,300 lines across ten tools, a shared library and the tm
 
 **It assumed no file name has a space in it.** True in my dotfiles. False nearly everywhere else.
 
+**It said "success" right after failing.** `p4s` syncs a submodule first, and that step ran inside an `if`. Bash ignores `set -e` in anything an `if` tests, so a failing `git push` in there was skipped over, and the tool printed "Successfully synced" directly under git's error. If you rely on `set -e`, know where it switches itself off.
+
 **No tests, for years.** Every change was checked by running the tool and looking at it. There's now a `p4 check` that parses every script and asks each tool for its help text. It takes a second, and it would have caught half of this list.
 
 **A template with real data in it.** One starter config, in a public repo, had real email addresses in it as the example. Check what your templates contain.
@@ -140,7 +142,7 @@ It's plain bash, about 4,300 lines across ten tools, a shared library and the tm
 
 ## What it costs
 
-Nothing to run. There are no services and no daemons, and nothing sits in the background except what tmux already does.
+Nothing to run. There are no services and no daemons, and nothing sits in the background except what tmux already does. The one piece that does run all the time is on the server: the small webhook that rebuilds the blog after a push. That belongs to the blog, not to these scripts.
 
 The real cost is upkeep. Two machines mean two install paths, and there's a list in a Nix file that has to match the folder of tools. When I add a tool and forget the list, one machine doesn't have it.
 
