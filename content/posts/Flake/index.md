@@ -1,6 +1,6 @@
 ---
 title: One Nix flake for my laptop, my desktop and my server
-date: 2026-12-13
+date: 2026-12-14
 author: Salim
 summary: How one Git repo of about 2,000 lines of Nix describes a MacBook, a NixOS desktop and a VPS, what I took from the template it started from, and what broke on the way from Ansible.
 categories: Config
