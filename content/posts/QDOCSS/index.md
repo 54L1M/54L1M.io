@@ -11,6 +11,14 @@ tags:
 date: 2024-09-01
 categories: Projects
 summary: A detailed exploration of quantum decoherence in central spin systems using the Chebyshev expansion method, validated against Qutip simulations.
+cover:
+  alt: Two highlighted central spins joined by dashed lines to six surrounding bath spins, next to an oscillation that dies away
+  hidden: false
+  hiddenInList: false
+  hiddenInSingle: false
+  image: qdocss-cover.png
+  relative: true
+  responsiveImages: true
 ---
 ## Introduction
 
