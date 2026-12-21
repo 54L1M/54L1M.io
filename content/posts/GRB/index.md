@@ -5,6 +5,14 @@ author: Salim
 tags: ["Machine-Learning", "Astrophysics", "Redshifts", "Random-Forest", "Decision-Tree", "python"]
 categories: Projects
 summary: "A comprehensive look at leveraging machine learning techniques to estimate photometric redshifts using Sloan Digital Sky Survey (SDSS) data. This post explores methodologies, results, and implications for modern cosmology."
+cover:
+  alt: A galaxy whose light stretches as it travels, passes through five colour bands and runs down a decision tree to one highlighted answer
+  hidden: false
+  hiddenInList: false
+  hiddenInSingle: false
+  image: grb-cover.png
+  relative: true
+  responsiveImages: true
 ---
 
 ## Introduction
