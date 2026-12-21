@@ -19,3 +19,49 @@
 .post-series li {
   margin-bottom: 0.5rem;
 }
+
+/* About page: the cover palette (gruvbox yellow and teal), set with `pageClass: about` in its front matter */
+.about {
+  --about-accent: #b57614;
+  --about-teal: #427b58;
+}
+
+.dark .about {
+  --about-accent: #d79921;
+  --about-teal: #83a598;
+}
+
+.about .post-content h1 {
+  color: var(--about-accent);
+}
+
+.about .post-content h2 {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--about-teal);
+}
+
+.about .post-content strong {
+  color: var(--about-accent);
+}
+
+.about .post-content ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about .post-content ul a {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--about-teal);
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--about-teal);
+}
+
+.about .post-content ul a:hover {
+  background: var(--about-teal);
+  color: var(--theme);
+}
