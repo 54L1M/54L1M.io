@@ -1,26 +1,28 @@
-{{- /* The home page as seen by `curl 54l1m.io`. */ -}}
+{{- /* The front page as seen by `curl 54l1m.io`. */ -}}
 {{- $c := partial "txt/colors.txt" . -}}
 {{- $host := partial "txt/host.txt" . -}}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
-{{- $names := dict "github" "GitHub" "linkedin" "LinkedIn" -}}
+{{- $about := slice
+  (printf "%sBackend engineer in the Netherlands,%s" $c.fg $c.rst)
+  (printf "%sphysicist by training. Notes on Nix,%s" $c.fg $c.rst)
+  (printf "%sNeovim, Kubernetes on Raspberry Pis,%s" $c.fg $c.rst)
+  (printf "%sGo, Python, and whatever broke last%s" $c.fg $c.rst)
+  (printf "%sweek.%s" $c.fg $c.rst)
+  ""
+  (printf "%smore: %scurl %s/about%s" $c.dim $c.aqua $host $c.rst)
+-}}
 {{ partial "txt/header.txt" . }}
 
-{{ partial "txt/section.txt" "About" }}
-  {{ $c.fg }}Backend engineer in the Netherlands, physicist by training.{{ $c.rst }}
-  {{ $c.fg }}I write here to understand things properly: Nix, Neovim, a Kubernetes{{ $c.rst }}
-  {{ $c.fg }}cluster of Raspberry Pis, Go, Python, and whatever broke last week.{{ $c.rst }}
+{{ partial "txt/columns.txt" (dict
+  "left" (partial "txt/box.txt" (dict "title" "About" "lines" $about "width" 40))
+  "right" (partial "txt/links-box.txt" .)
+  "gap" 2) }}
 
 {{ partial "txt/section.txt" "Posts" }}
 {{- partial "txt/posts.txt" (first 10 $posts) }}
 {{- if gt (len $posts) 10 }}
 
-  {{ $c.dim }}{{ sub (len $posts) 10 }} older: {{ $c.aqua }}curl {{ $host }}/posts/{{ $c.rst }}
+  {{ $c.dim }}{{ sub (len $posts) 10 }} older: {{ $c.aqua }}curl {{ $host }}/posts{{ $c.rst }}
 {{- end }}
-
-{{ partial "txt/section.txt" "Links" }}
-{{- range site.Params.socialIcons }}
-  {{ $c.fg }}{{ printf "%-9s" (index $names .name | default (title .name)) }}{{ $c.rst }} {{ $c.aqua }}{{ .url }}{{ $c.rst }}
-{{- end }}
-  {{ $c.fg }}{{ printf "%-9s" "RSS" }}{{ $c.rst }} {{ $c.aqua }}https://{{ $host }}/index.xml{{ $c.rst }}
 
 {{ partial "txt/legend.txt" . }}

@@ -1,0 +1,33 @@
+{{- /* The page behind `curl 54l1m.io/help`: everything you can curl here. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- $host := partial "txt/host.txt" . -}}
+{{ partial "txt/header.txt" . }}
+
+{{ partial "txt/section.txt" "Pages" }}
+{{- partial "txt/rows.txt" (slice
+  (slice (printf "curl %s" $host) "the front page")
+  (slice (printf "curl %s/about" $host) "who writes this")
+  (slice (printf "curl %s/help" $host) "this page")) }}
+
+{{ partial "txt/section.txt" "Posts" }}
+{{- partial "txt/rows.txt" (slice
+  (slice (printf "curl %s/posts" $host) "every post, newest first")
+  (slice (printf "curl %s/archives" $host) "posts by year")
+  (slice (printf "curl %s/tags" $host) "posts by tag")
+  (slice (printf "curl %s/tags/nix" $host) "the posts with one tag")
+  (slice (printf "curl %s/categories" $host) "posts by category")
+  (slice (printf "curl %s/<post>" $host) "one post, as Markdown")) }}
+
+{{ partial "txt/section.txt" "Feeds" }}
+{{- partial "txt/rows.txt" (slice
+  (slice (printf "curl %s/index.xml" $host) "RSS")
+  (slice (printf "curl %s/index.json" $host) "every post as JSON: title, summary, content")) }}
+
+{{ partial "txt/section.txt" "Tips" }}
+{{- partial "txt/rows.txt" (slice
+  (slice (printf "curl -s %s/<post> | glow -p" $host) "read a post rendered, with paging")
+  (slice (printf "curl -s %s/<post> | bat -l md" $host) "the same, with bat")
+  (slice (printf "curl -s %s/posts | grep -i nix" $host) "find a post")) }}
+
+  {{ $c.dim }}Plain http works, the trailing slash is optional, and wget, HTTPie and xh{{ $c.rst }}
+  {{ $c.dim }}get the same pages. Browsers get the HTML site.{{ $c.rst }}

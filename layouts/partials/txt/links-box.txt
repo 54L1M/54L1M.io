@@ -1,0 +1,13 @@
+{{- /* The Links box: the socials from hugo.yml, the feed and the source. Returns a string. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- $host := partial "txt/host.txt" . -}}
+{{- $names := dict "github" "GitHub" "linkedin" "LinkedIn" -}}
+{{- $lines := slice -}}
+{{- range site.Params.socialIcons -}}
+  {{- $name := index $names .name | default (title .name) -}}
+  {{- $lines = $lines | append (printf "%s%-8s%s %s%s%s" $c.fg $name $c.rst $c.aqua (strings.TrimPrefix "https://" .url) $c.rst) -}}
+{{- end -}}
+{{- $lines = $lines | append (printf "%s%-8s%s %s%s/index.xml%s" $c.fg "RSS" $c.rst $c.aqua $host $c.rst) -}}
+{{- $lines = $lines | append (printf "%s%-8s%s %sgithub.com/54L1M/54L1M.io%s" $c.fg "Source" $c.rst $c.aqua $c.rst) -}}
+{{- $box := partial "txt/box.txt" (dict "title" "Links" "lines" $lines "width" 38) -}}
+{{- return $box -}}

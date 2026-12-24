@@ -1,6 +1,6 @@
-{{- /* A dated list of pages: date and title, with the URL to curl on the next line. Takes a page collection. */ -}}
+{{- /* A dated list of pages: date and title, with the address to curl on the next line. Takes a page collection. */ -}}
 {{- $c := partial "txt/colors.txt" . -}}
 {{- range . }}
   {{ $c.dim }}{{ .Date.Format "2006-01-02" }}{{ $c.rst }}  {{ $c.fg }}{{ .Title }}{{ $c.rst }}
-              {{ $c.aqua }}{{ .Permalink | lower }}{{ $c.rst }}
+              {{ $c.aqua }}{{ .Permalink | lower | strings.TrimPrefix "https://" }}{{ $c.rst }}
 {{- end }}

@@ -1,0 +1,2 @@
+{{- /* `curl 54l1m.io/help` */ -}}
+{{ partial "txt/help-page.txt" . }}

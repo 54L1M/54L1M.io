@@ -1,0 +1,5 @@
+{{- /* A list of commands with what they do. Takes a slice of (command, description) pairs. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- range . }}
+  {{ $c.green }}${{ $c.rst }} {{ $c.fg }}{{ printf "%-38s" (index . 0) }}{{ $c.rst }} {{ $c.italic }}{{ $c.aqua }}{{ index . 1 }}{{ $c.rst }}
+{{- end }}

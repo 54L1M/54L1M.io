@@ -1,0 +1,41 @@
+{{- /* `curl 54l1m.io/about`: the about page drawn for the terminal. The text
+   mirrors content/about/index.md, wrapped by hand so it never breaks mid-word. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- $a := printf "%s%s" $c.bold $c.aqua -}}
+{{- $r := printf "%s%s" $c.rst $c.fg -}}
+{{- $about := slice
+  (printf "%s%sHi, I'm Salim.%s" $c.bold $c.fg $c.rst)
+  ""
+  (printf "%sI've been writing code since long before university, starting with %sC%s.%s" $c.fg $a $r $c.rst)
+  (printf "%sWhen I went on to study physics, I found the spot where physics, maths%s" $c.fg $c.rst)
+  (printf "%sand computers meet: %squantum computational physics%s.%s" $c.fg $a $r $c.rst)
+  ""
+  (printf "%sThese days I'm a %sbackend engineer%s in the Netherlands, close to ten years%s" $c.fg $a $r $c.rst)
+  (printf "%sin. What I liked in physics is what I like in engineering: a problem%s" $c.fg $c.rst)
+  (printf "%sthat doesn't give way on the first try, where you have to understand%s" $c.fg $c.rst)
+  (printf "%sthe whole system before you can change it.%s" $c.fg $c.rst)
+  ""
+  (printf "%sI tinker a lot. My editor is %sNeovim%s, my machines run on %sNix%s, and there's%s" $c.fg $a $r $a $r $c.rst)
+  (printf "%sa small %sKubernetes%s cluster of Raspberry Pis that teaches me something%s" $c.fg $a $r $c.rst)
+  (printf "%severy time it breaks.%s" $c.fg $c.rst)
+  ""
+  (printf "%sI write here to understand things properly. If a post saves you an%s" $c.fg $c.rst)
+  (printf "%sevening, it did its job.%s" $c.fg $c.rst)
+-}}
+{{- $toolbox := slice
+  (printf "%s%-10s%s %sNeovim%s" $c.dim "Editor" $c.rst $c.fg $c.rst)
+  (printf "%s%-10s%s %sNix: nix-darwin and NixOS%s" $c.dim "Machines" $c.rst $c.fg $c.rst)
+  (printf "%s%-10s%s %sk3s on Raspberry Pis%s" $c.dim "Homelab" $c.rst $c.fg $c.rst)
+  (printf "%s%-10s%s %sGo, Python, TypeScript%s" $c.dim "Languages" $c.rst $c.fg $c.rst)
+  (printf "%s%-10s%s %szsh and tmux%s" $c.dim "Shell" $c.rst $c.fg $c.rst)
+-}}
+{{ partial "txt/header.txt" . }}
+
+{{ partial "txt/box.txt" (dict "title" "About" "lines" $about "width" 80) }}
+
+{{ partial "txt/columns.txt" (dict
+  "left" (partial "txt/box.txt" (dict "title" "Toolbox" "lines" $toolbox "width" 40))
+  "right" (partial "txt/links-box.txt" .)
+  "gap" 2) }}
+
+{{ partial "txt/legend.txt" . }}

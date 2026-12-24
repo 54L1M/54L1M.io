@@ -1,0 +1,21 @@
+{{- /* Draws a box around lines, like `tools/box` on ysap.sh. Takes a dict:
+   title, lines (strings, ANSI colours allowed), width (total, borders
+   included). Returns the box as one string with one line of padding top and
+   bottom. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- $ansi := "\x1b\\[[0-9;]*m" -}}
+{{- $w := .width -}}
+{{- $dashes := sub (sub $w 5) (strings.RuneCount .title) -}}
+{{- $out := slice (printf "%s┌─ %s%s%s %s┐%s" $c.dim $c.yellow .title $c.dim (strings.Repeat $dashes "─") $c.rst) -}}
+{{- $lines := slice "" -}}
+{{- range .lines }}{{ $lines = $lines | append . }}{{ end -}}
+{{- $lines = $lines | append "" -}}
+{{- range $line := $lines -}}
+  {{- $vis := strings.RuneCount (replaceRE $ansi "" $line) -}}
+  {{- $pad := sub (sub $w 4) $vis -}}
+  {{- if lt $pad 0 }}{{ $pad = 0 }}{{ end -}}
+  {{- $out = $out | append (printf "%s│%s %s%s%s %s│%s" $c.dim $c.rst $line (strings.Repeat $pad " ") $c.rst $c.dim $c.rst) -}}
+{{- end -}}
+{{- $out = $out | append (printf "%s└%s┘%s" $c.dim (strings.Repeat (sub $w 2) "─") $c.rst) -}}
+{{- $box := delimit $out "\n" -}}
+{{- return $box -}}

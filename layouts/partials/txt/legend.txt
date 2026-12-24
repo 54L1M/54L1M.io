@@ -1,14 +1,8 @@
-{{- /* The curl cheat sheet at the bottom of every ANSI page. */ -}}
-{{- $c := partial "txt/colors.txt" . -}}
+{{- /* The short curl cheat sheet at the bottom of every ANSI page. The full list is /help. */ -}}
 {{- $host := partial "txt/host.txt" . -}}
-{{- $rows := slice
-  (slice (printf "curl %s" $host) "this page")
-  (slice (printf "curl %s/posts/" $host) "every post")
-  (slice (printf "curl %s/<post url>" $host) "one post, as Markdown (pipe it into glow or bat -l md)")
-  (slice (printf "curl %s/about/" $host) "about me")
-  (slice (printf "curl %s/tags/" $host) "posts by tag")
--}}
 {{ partial "txt/section.txt" "Legend" }}
-{{- range $rows }}
-  {{ $c.green }}${{ $c.rst }} {{ $c.fg }}{{ printf "%-26s" (index . 0) }}{{ $c.rst }} {{ $c.italic }}{{ $c.aqua }}{{ index . 1 }}{{ $c.rst }}
-{{- end }}
+{{- partial "txt/rows.txt" (slice
+  (slice (printf "curl %s" $host) "the front page")
+  (slice (printf "curl %s/about" $host) "who writes this")
+  (slice (printf "curl %s/posts" $host) "every post")
+  (slice (printf "curl %s/help" $host) "everything you can curl here")) }}

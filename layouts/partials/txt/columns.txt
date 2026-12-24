@@ -1,0 +1,19 @@
+{{- /* Puts two multi-line strings side by side. Takes a dict: left, right,
+   gap (spaces between them). The left column is padded to the visible width
+   of its first line, so it is meant for boxes. Returns one string. */ -}}
+{{- $ansi := "\x1b\\[[0-9;]*m" -}}
+{{- $l := split .left "\n" -}}
+{{- $r := split .right "\n" -}}
+{{- $lw := strings.RuneCount (replaceRE $ansi "" (index $l 0)) -}}
+{{- $n := len $l -}}
+{{- if gt (len $r) $n }}{{ $n = len $r }}{{ end -}}
+{{- $gap := strings.Repeat .gap " " -}}
+{{- $out := slice -}}
+{{- range $i := seq 0 (sub $n 1) -}}
+  {{- $a := "" }}{{ if lt $i (len $l) }}{{ $a = index $l $i }}{{ end -}}
+  {{- $b := "" }}{{ if lt $i (len $r) }}{{ $b = index $r $i }}{{ end -}}
+  {{- $pad := sub $lw (strings.RuneCount (replaceRE $ansi "" $a)) -}}
+  {{- $out = $out | append (printf "%s%s%s%s" $a (strings.Repeat $pad " ") $gap $b) -}}
+{{- end -}}
+{{- $cols := delimit $out "\n" -}}
+{{- return $cols -}}
