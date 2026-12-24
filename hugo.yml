@@ -123,11 +123,37 @@ params:
     minMatchCharLength: 0
     limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
     keys: ["title", "permalink", "summary", "content"]
+# The site as text, for `curl 54l1m.io`: every page also gets an index.txt
+# next to its index.html, rendered by layouts/_default/*.txt. nginx (shenfiles:
+# nix/hosts/vps/services/blog.nix) serves index.txt to curl and wget, and
+# index.html to browsers. Posts come out as Markdown, the rest in ANSI colour.
+outputFormats:
+  txt:
+    mediaType: text/plain
+    baseName: index
+    isPlainText: true
+    notAlternative: true
 outputs:
   home:
     - HTML
     - RSS
     - JSON
+    - txt
+  page:
+    - HTML
+    - txt
+  section:
+    - HTML
+    - RSS
+    - txt
+  taxonomy:
+    - HTML
+    - RSS
+    - txt
+  term:
+    - HTML
+    - RSS
+    - txt
 menu:
   main:
     - identifier: About

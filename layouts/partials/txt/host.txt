@@ -1,0 +1,3 @@
+{{- /* The bare host, "54l1m.io", for the curl examples. */ -}}
+{{- $host := site.BaseURL | lower | strings.TrimPrefix "https://" | strings.TrimSuffix "/" -}}
+{{- return $host -}}

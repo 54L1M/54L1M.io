@@ -1,0 +1,41 @@
+{{- /* A single page as seen by curl. Posts and the about page come out as plain
+   Markdown, with a short meta line and every link made absolute, so that
+   `curl 54l1m.io/<post> | glow -p` renders cleanly. The search and archives
+   pages have no Markdown of their own and get an ANSI page instead. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{- $host := partial "txt/host.txt" . -}}
+{{- $url := .Permalink | lower -}}
+{{- if eq .Layout "search" -}}
+{{ partial "txt/header.txt" . }}
+
+{{ partial "txt/section.txt" "Search" }}
+  {{ $c.fg }}In the browser: {{ $c.aqua }}https://{{ $host }}/search/{{ $c.rst }}
+  {{ $c.fg }}In the terminal: {{ $c.green }}${{ $c.rst }} {{ $c.fg }}curl -s {{ $host }}/posts/ | grep -i nix{{ $c.rst }}
+
+{{ partial "txt/legend.txt" . }}
+{{- else if eq .Layout "archives" -}}
+{{ partial "txt/header.txt" . }}
+{{- range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+
+{{ partial "txt/section.txt" .Key }}
+{{- partial "txt/posts.txt" .Pages }}
+{{- end }}
+
+{{ partial "txt/legend.txt" . }}
+{{- else -}}
+{{- $body := .RawContent -}}
+{{- /* Root-relative links, then relative ones (images in the page bundle). */ -}}
+{{- $body = replaceRE `\]\(/` (printf "](https://%s/" $host) $body -}}
+{{- $body = replaceRE `\]\(([^/:)#][^:)]*)\)` (printf "](%s$1)" $url) $body -}}
+{{- if not (hasPrefix (strings.TrimLeft " \n" $body) "# ") }}
+# {{ .Title }}
+{{ end }}
+{{- if not .Params.hidemeta }}
+*{{ .Date.Format "January 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.tags }} · {{ delimit . ", " }}{{ end }}*
+{{ end }}
+{{ strings.TrimSpace $body }}
+
+---
+
+This page: <{{ $url }}>. More at <https://{{ $host }}/>, or `curl {{ $host }}` in the terminal.
+{{- end }}

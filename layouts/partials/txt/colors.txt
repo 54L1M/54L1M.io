@@ -1,0 +1,12 @@
+{{- /* Gruvbox in 256-colour ANSI, so it also works in terminals without truecolor. */ -}}
+{{- return dict
+  "fg"     "\x1b[38;5;223m"
+  "dim"    "\x1b[38;5;245m"
+  "blue"   "\x1b[38;5;66m"
+  "yellow" "\x1b[38;5;172m"
+  "green"  "\x1b[38;5;142m"
+  "aqua"   "\x1b[38;5;72m"
+  "bold"   "\x1b[1m"
+  "italic" "\x1b[3m"
+  "rst"    "\x1b[0m"
+-}}

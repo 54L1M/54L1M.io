@@ -1,0 +1,4 @@
+{{- /* A section title with an underline. Takes the title string. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{ $c.bold }}{{ $c.yellow }}{{ . }}{{ $c.rst }}
+{{ $c.dim }}{{ strings.Repeat (len .) "─" }}{{ $c.rst }}

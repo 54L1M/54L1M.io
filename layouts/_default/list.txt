@@ -1,0 +1,21 @@
+{{- /* Sections (/posts/), taxonomies (/tags/) and terms (/tags/nix/) as seen by curl. */ -}}
+{{- $c := partial "txt/colors.txt" . -}}
+{{ partial "txt/header.txt" . }}
+
+{{- if eq .Kind "taxonomy" }}
+
+{{ partial "txt/section.txt" (title .Data.Plural) }}
+{{- range .Data.Terms.ByCount }}
+  {{ $c.fg }}{{ printf "%-20s" .Name }}{{ $c.rst }} {{ $c.dim }}{{ printf "%2d" .Count }}{{ $c.rst }}  {{ $c.aqua }}{{ .Page.Permalink | lower }}{{ $c.rst }}
+{{- end }}
+{{- else if eq .Kind "term" }}
+
+{{ partial "txt/section.txt" (printf "%s: %s" (title .Data.Singular) .Data.Term) }}
+{{- partial "txt/posts.txt" .Pages }}
+{{- else }}
+
+{{ partial "txt/section.txt" .Title }}
+{{- partial "txt/posts.txt" .RegularPagesRecursive }}
+{{- end }}
+
+{{ partial "txt/legend.txt" . }}
