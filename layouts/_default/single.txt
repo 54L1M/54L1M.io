@@ -27,7 +27,7 @@
 {{- /* Root-relative links, then relative ones (images in the page bundle). */ -}}
 {{- $body = replaceRE `\]\(/` (printf "](https://%s/" $host) $body -}}
 {{- $body = replaceRE `\]\(([^/:)#][^:)]*)\)` (printf "](%s$1)" $url) $body -}}
-{{- if not (hasPrefix (strings.TrimLeft " \n" $body) "# ") }}
+{{- if not (hasPrefix (strings.TrimLeft " \n" $body) "# ") -}}
 # {{ .Title }}
 {{ end }}
 {{- if not .Params.hidemeta }}
