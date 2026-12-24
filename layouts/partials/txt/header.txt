@@ -1,4 +1,4 @@
-{{- /* The prompt wordmark (figlet smslant) with the site's one-liner beside it, on every ANSI page. */ -}}
+{{- /* The prompt wordmark (figlet smslant) with the site's tagline beside it, on every ANSI page. */ -}}
 {{- $c := partial "txt/colors.txt" . -}}
 {{- $host := partial "txt/host.txt" . -}}
 {{- $logo := slice
@@ -9,10 +9,14 @@
 -}}
 {{- $desc := slice
   (printf "%s%s%s%s" $c.bold $c.fg site.Title $c.rst)
-  (printf "%sNotes on software, systems and the homelab, by Salim%s" $c.fg $c.rst)
-  (printf "%shttps://%s%s" $c.aqua $host $c.rst)
-  (printf "%ssrc: %shttps://github.com/54L1M/54L1M.io%s" $c.fg $c.aqua $c.rst)
+  (printf "%sMy thoughts, ramblings,%s" $c.fg $c.rst)
+  (printf "%sand digital explorations.%s" $c.fg $c.rst)
+  (printf "%sA collection of notes on software, systems,%s" $c.fg $c.rst)
+  (printf "%sand the occasional “aha!” moment.%s" $c.fg $c.rst)
+  (printf "%s%s%s %s|%s %ssrc: %sgithub.com/54L1M/54L1M.io%s" $c.aqua $host $c.rst $c.dim $c.rst $c.fg $c.aqua $c.rst)
 -}}
-{{- range $i, $line := $logo }}
-{{ if eq $i 2 }}{{ $c.yellow }}❯{{ else }} {{ end }} {{ $c.blue }}{{ $line }}{{ $c.yellow }}█{{ $c.rst }}    {{ index $desc $i }}
+{{- /* The logo column is 31 characters wide: prompt, space, 28 of figlet, cursor. */ -}}
+{{- $blank := strings.Repeat 31 " " -}}
+{{- range $i, $line := $desc }}
+{{ if lt $i (len $logo) }}{{ if eq $i 2 }}{{ $c.yellow }}❯{{ else }} {{ end }} {{ $c.blue }}{{ index $logo $i }}{{ $c.yellow }}█{{ $c.rst }}{{ else }}{{ $blank }}{{ end }}    {{ $line }}
 {{- end }}
