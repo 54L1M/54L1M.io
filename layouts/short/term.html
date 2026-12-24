@@ -1,0 +1,16 @@
+{{- /* /p/<name>/ in a browser: straight to the post, like a Hugo alias. */ -}}
+{{- $to := .Permalink -}}
+{{- with index .Pages 0 }}{{ $to = .Permalink }}{{ end -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ $to }}</title>
+  <link rel="canonical" href="{{ $to }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ $to }}">
+</head>
+<body>
+  <a href="{{ $to }}">{{ $to }}</a>
+</body>
+</html>

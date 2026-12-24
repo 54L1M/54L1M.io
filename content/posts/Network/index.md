@@ -1,4 +1,5 @@
 ---
+short: network
 title: "A street door and a staff corridor: how my laptop, desktop and server are wired"
 date: 2026-12-21
 author: Salim

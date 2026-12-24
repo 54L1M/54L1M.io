@@ -1,4 +1,5 @@
 ---
+short: nix
 tags:
   - nix
   - nix-darwin

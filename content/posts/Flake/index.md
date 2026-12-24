@@ -1,4 +1,5 @@
 ---
+short: flake
 title: One Nix flake for my laptop, my desktop and my server
 date: 2026-12-14
 author: Salim

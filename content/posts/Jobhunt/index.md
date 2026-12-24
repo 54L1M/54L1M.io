@@ -1,4 +1,5 @@
 ---
+short: jobhunt
 title: I built a bot that reads job postings so I don't have to
 date: 2026-11-30
 author: Salim

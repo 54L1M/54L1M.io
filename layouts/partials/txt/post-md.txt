@@ -1,0 +1,20 @@
+{{- /* A post as plain Markdown, with a short meta line and every link made
+   absolute, so that `curl 54l1m.io/p/flake | glow -p` renders cleanly.
+   Takes the page. */ -}}
+{{- $host := partial "txt/host.txt" . -}}
+{{- $url := .Permalink | lower -}}
+{{- $body := .RawContent -}}
+{{- /* Root-relative links, then relative ones (images in the page bundle). */ -}}
+{{- $body = replaceRE `\]\(/` (printf "](https://%s/" $host) $body -}}
+{{- $body = replaceRE `\]\(([^/:)#][^:)]*)\)` (printf "](%s$1)" $url) $body -}}
+{{- if not (hasPrefix (strings.TrimLeft " \n" $body) "# ") -}}
+# {{ .Title }}
+{{ end }}
+{{- if not .Params.hidemeta }}
+*{{ .Date.Format "January 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.tags }} · {{ delimit . ", " }}{{ end }}*
+{{ end }}
+{{ strings.TrimSpace $body }}
+
+---
+
+This page: <{{ $url }}>{{ with .GetTerms "short" }}, or `curl {{ $host }}{{ (index . 0).RelPermalink | strings.TrimSuffix "/" }}`{{ end }}. More at <https://{{ $host }}/>, or `curl {{ $host }}` in the terminal.

@@ -1,4 +1,5 @@
 ---
+short: p4ndalab-2
 tags:
   - kubernetes
   - raspberry-pi

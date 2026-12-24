@@ -1,0 +1,7 @@
+{{- /* `curl 54l1m.io/p`: every post with its short name. */ -}}
+{{ partial "txt/header.txt" . }}
+
+{{ partial "txt/section.txt" "Posts" }}
+{{- partial "txt/posts.txt" (where site.RegularPages "Section" "posts") }}
+
+{{ partial "txt/legend.txt" . }}

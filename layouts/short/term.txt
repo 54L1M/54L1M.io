@@ -1,0 +1,12 @@
+{{- /* `curl 54l1m.io/p/flake`: the post with that short name, as Markdown.
+   The short names are the `short` taxonomy, one per post in its front matter. */ -}}
+{{- if eq (len .Pages) 1 -}}
+{{ partial "txt/post-md.txt" (index .Pages 0) }}
+{{- else -}}
+{{ partial "txt/header.txt" . }}
+
+{{ partial "txt/section.txt" (printf "Short name: %s" .Data.Term) }}
+{{- partial "txt/posts.txt" .Pages }}
+
+{{ partial "txt/legend.txt" . }}
+{{- end }}

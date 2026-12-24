@@ -16,7 +16,8 @@
   (slice (printf "curl %s/tags" $host) "posts by tag")
   (slice (printf "curl %s/tags/nix" $host) "the posts with one tag")
   (slice (printf "curl %s/categories" $host) "posts by category")
-  (slice (printf "curl %s/<post>" $host) "one post, as Markdown")) }}
+  (slice (printf "curl %s/p/<name>" $host) "one post, as Markdown; the names are in the lists")
+  (slice (printf "curl %s/<post url>" $host) "the same, by its full address")) }}
 
 {{ partial "txt/section.txt" "Feeds" }}
 {{- partial "txt/rows.txt" (slice

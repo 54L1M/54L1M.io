@@ -17,8 +17,26 @@ taxonomies:
   category: categories
   tag: tags
   series: series
+  # `short: flake` in a post's front matter gives it the address /p/flake/:
+  # the post as text for `curl 54l1m.io/p/flake`, a redirect to the post for
+  # browsers (layouts/short/). Short names only show up in the curl pages.
+  short: short
+cascade:
+  # The short pages are for curl: keep them out of the sitemap and skip their feeds.
+  - _target:
+      path: "/short{,/**}"
+    sitemap:
+      disable: true
+    outputs:
+      - HTML
+      - txt
 permalinks:
-  posts: /:year/:month/:slug/
+  page:
+    posts: /:year/:month/:slug/
+  taxonomy:
+    short: /p/
+  term:
+    short: /p/:slug/
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: 54L1M

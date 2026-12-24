@@ -1,4 +1,5 @@
 ---
+short: grb
 title: "Estimating Photometric Redshifts of Galaxies and QSOs with Machine Learning"
 date: 2024-10-17
 author: Salim

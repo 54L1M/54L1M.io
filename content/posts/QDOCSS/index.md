@@ -1,4 +1,5 @@
 ---
+short: qdocss
 title: Quantum Decoherence of Central Spin Systems
 author: Salim
 tags:

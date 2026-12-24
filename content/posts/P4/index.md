@@ -1,4 +1,5 @@
 ---
+short: p4
 title: Ten small scripts that run my working day
 date: 2026-12-01
 author: Salim

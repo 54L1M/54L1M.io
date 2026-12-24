@@ -1,4 +1,5 @@
 ---
+short: vim
 tags:
   - vim
   - neovim
