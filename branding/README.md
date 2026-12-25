@@ -25,10 +25,10 @@ Copy these into `$GITEA_CUSTOM/public/assets/img/` with these names, then restar
 
 | Gitea name | Source file |
 |---|---|
-| `logo.svg` | `mark-grey-rounded.svg` |
-| `logo.png` | `mark-grey-rounded-512.png` |
-| `favicon.svg` | `mark-grey-rounded.svg` |
-| `favicon.png` | `mark-grey-rounded-180.png` |
+| `logo.svg` | `gruvbox-mark-rounded.svg` |
+| `logo.png` | `gruvbox-mark-rounded-512.png` |
+| `favicon.svg` | `gruvbox-mark-rounded.svg` |
+| `favicon.png` | `gruvbox-mark-rounded-180.png` |
 | `logo-full.svg` | `logo-grey-rounded.svg` |
 | `apple-touch-icon.png` | `apple-touch-icon.png` |
 
